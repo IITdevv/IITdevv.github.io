@@ -139,6 +139,7 @@ export async function mountBench(hero, items) {
     line(A, '#ffffff', narrow ? 7 : 4, [14, 10]); line(B, '#ffb057', narrow ? 12 : 8, []);
     if (!narrow) { f(44, 560); g.fillStyle = '#fff'; g.fillText('target', x0 + 4, 88); g.fillStyle = '#ffb057'; g.fillText('arm', x0 + 180, 88); } inkT.needsUpdate = true; };
   const minis = items.map((it, i) => { const g = new THREE.Group(), pad = new THREE.Group(); g.h0 = MINI[it.id](g); g.k = i * 1.7; g.r0 = it.r ?? -.35; S.add(g, pad); const ring = add(pad, tor(.8, .016), new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: .6 })); ring.rotation.x = PI / 2; ring.castShadow = false; const hit = new THREE.Mesh(cyl(.95, 1.9), new THREE.MeshBasicMaterial({ visible: false })); hit.position.y = .85; hit.mini = i; pad.add(hit); g.hit = hit; g.pad = pad; g.ring = ring; return g; });
+  const tag = hero.querySelector('.tag'), intro = hero.querySelector('.hi');
   const links = [...hero.querySelectorAll('[data-mini]')], byMini = items.map(x => links.find(a => a.dataset.mini === x.id)), tmp = V(0, 0, 0), up = V(0, 0, 0); let W = 1, H = 1, narrow = null, bench, zone = {}, held = -1;
   const size = () => {
     W = canvas.clientWidth; H = canvas.clientHeight; if (!W || !H) return; const n = W / H < 1.05; if (n !== narrow) { narrow = n; if (bench) { bench.traverse(o => { if (o.userData.own) o.geometry.dispose(); }); S.remove(bench); } bench = table(S, narrow); }
@@ -150,11 +151,12 @@ export async function mountBench(hero, items) {
     const ds = narrow ? .9 : 1; desk.scale.setScalar(ds); desk.position.set(narrow ? 2.35 : 5, 0, narrow ? -2.6 : -2.75); desk.rotation.x = -.2; desk.updateMatrixWorld(true);
     const at = (x, y) => { tmp.set(x, y, .06).applyMatrix4(desk.matrixWorld).project(cam); return [(tmp.x + 1) / 2 * W, (1 - tmp.y) / 2 * H]; }, l = at(-SW / 2 + .16, .5), rr = at(SW / 2 - .16, .5); knobs.style.left = (l[0] + rr[0]) / 2 + 'px'; knobs.style.top = l[1] + 'px'; knobs.style.width = rr[0] - l[0] + 'px';
     zone = narrow ? { x0: -3.5, x1: 3.2, y0: 2, y1: 4.9, a: -3.5, b: 3.2, low: 2.5 } : { x0: -6.2, x1: 6.6, y0: 1.8, y1: 5.2, a: .1, b: 6.4, low: 2.3 };
+    tag.style.top = ''; tag.style.top = Math.max(tag.offsetTop, intro.offsetTop + intro.offsetHeight + 14) + 'px';                    // the card always sits below the buttons
     byMini.forEach((a, i) => { tmp.set(minis[i].home.x, .05, minis[i].home.z + (narrow ? 1.12 : 1.24)).project(cam); a.style.left = ((tmp.x + 1) / 2 * W).toFixed(1) + 'px'; a.style.top = ((1 - tmp.y) / 2 * H).toFixed(1) + 'px'; });
   };
-  const tag = hero.querySelector('.tag'), out = { n: hero.querySelector('[data-score]') };
+  const out = { n: hero.querySelector('[data-score]') };
   const ray = new THREE.Raycaster(), ptr = new THREE.Vector2(), wall = new THREE.Plane(V(0, 0, 1), -.6), floor = new THREE.Plane(UP, -1.3), hitP = V(0, 0, 0); let seen = -9, hover = -1, T = 0;
-  const P = V(-.5, 3.6, .6), vel = V(0, 0, 0), goal = V(-.5, 3.6, .6); let spin = 0, want = -1, phase = 'free', clock = 0, next = 0, idle = 1.2, bx = -.5, bv = 0, phi = -PI / 2, shown = 0; size(); new ResizeObserver(size).observe(canvas);
+  const P = V(-.5, 3.6, .6), vel = V(0, 0, 0), goal = V(-.5, 3.6, .6); let spin = 0, want = -1, phase = 'free', clock = 0, next = 0, idle = 1.2, bx = -.5, bv = 0, phi = -PI / 2, shown = 0; size(); const ro = new ResizeObserver(size); ro.observe(canvas); ro.observe(intro);
   // butterfly and net
   const bf = { p: V(1.2, 3.6, .6), v: V(0, 0, 0), to: V(0, 3.4, .6), t: 0, k: 0, state: 'fly', c: 0, hunt: 0, rest: 0 }, tipP = V(0, 0, 0), tipD = V(0, 0, 0), mouth = V(0, 0, 0); let open = 0, shut = 0, score = 0;
   let since = 0; const setHover = i => { if (i !== hover) since = T; hover = i; canvas.style.cursor = i >= 0 ? 'pointer' : ''; };
