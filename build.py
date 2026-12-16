@@ -39,13 +39,13 @@ P = [
          ("Printed parts","The finger segments and center piece, fresh off the printer.","gripper-printed.webp","Printed gripper parts on the printer bed","")],
   ideas=[("Underactuation","One motor drives many joints, so the fingers adapt to the object without sensors."),("Tendon drive","Routed the cords to turn servo rotation into finger curl, with tension released to open."),("Compliant design","Used flexible joints in place of hinges, which makes the grip gentle."),("Design for 3D printing","Split the hand into repeating segments and one center piece that could be printed and assembled.")],links=[]),
  dict(id="autonomous-car", t="Autonomous small car", w="w5", cover="car.webp", calt="Small green autonomous car with ultrasonic sensors on a servo",
-  one="A Raspberry Pi car that looks around with a swiveling ultrasonic sensor and steers itself through a track it has never seen.",
-  card="Finds its own way through a track it has never seen.", key="Completed the track revealed only on demo day", tags=["Raspberry Pi","Python","Mechanical design"],
-  facts=[("When","Fall 2024"),("Where","Shiv Nadar University"),("Team","Team project"),("My part","Car design, suspension and the Python control code")],
+  one="A Raspberry Pi Pico car that looks around with a swiveling ultrasonic sensor and steers itself through a track it has never seen.",
+  card="Finds its own way through a track it has never seen.", key="Completed the track revealed only on demo day", tags=["Raspberry Pi Pico","Python","Mechanical design"],
+  facts=[("When","2023"),("Where","Shiv Nadar University"),("Team","Team project"),("My part","Car design, suspension and the Python control code")],
   lead=("car.webp","The finished car: ultrasonic sensor on a 9 g servo, geared motors on the front wheels"),
   nums=[("Unseen track","revealed only on demo day, and completed"),("1 sensor","swept from side to side by a small servo"),("2 motors","steer the car by turning at different speeds")],
-  steps=[("See","A servo sweeps the ultrasonic sensor from side to side to measure the distance to whatever is around the car.",None,None,None),("Decide","Python logic on the Raspberry Pi uses those distances to steer around obstacles.",None,None,None),("Move","Differential drive turns the car. Rubber-band suspension keeps the wheels on the ground.",None,None,None)],
-  ideas=[("Sensor scanning","Covered a wide field of view with one cheap sensor instead of several."),("Differential drive","Steered with motor speeds alone, with no steering linkage to build."),("Embedded control","Read sensors, drove motors and made decisions in one loop on the Pi."),("Mechanical design","Designed the frame and a suspension made from rubber bands.")],links=[]),
+  steps=[("See","A servo sweeps the ultrasonic sensor from side to side to measure the distance to whatever is around the car.",None,None,None),("Decide","Python logic on the Raspberry Pi Pico uses those distances to steer around obstacles.",None,None,None),("Move","Differential drive turns the car. Rubber-band suspension keeps the wheels on the ground.",None,None,None)],
+  ideas=[("Sensor scanning","Covered a wide field of view with one cheap sensor instead of several."),("Differential drive","Steered with motor speeds alone, with no steering linkage to build."),("Embedded control","Read sensors, drove motors and made decisions in one loop on the Pico."),("Mechanical design","Designed the frame and a suspension made from rubber bands.")],links=[]),
  dict(id="spherical-robot", t="Rolling and hopping spherical robot", w="w7", cover="cover-sphere.webp", calt="3D view of a transparent spherical robot crossing bumpy ground",
   one="A 15 cm ball moves by shifting a weight inside itself. It rolls where it can and hops over what it can't.",
   card="A 15 cm ball that rolls by shifting an inner weight, and hops over obstacles.", key="Reached the goal on 60 of 60 random terrains", tags=["Hybrid dynamics","Event-based control","MATLAB"],
@@ -97,7 +97,11 @@ P = [
 MORE = [("ballplate.webp","Diagram of a ball on a plate with two servos and a camera","Ball-and-plate control","My Modern Control course project. PID, LQR and LQI compared on the same fixed plate, with a Luenberger observer.","Code and report","https://github.com/IITdevv/Stationary-Plate-ball-CONTROL"),
         ("optimization.webp","Histogram with two fitted curves","Optimization methods compared","Steepest descent, Newton, BFGS and conjugate gradient, written from scratch in Python. On the Rosenbrock test, Newton needed 5 steps and BFGS 35. Steepest descent was still going at 1,000.",None,None)]
 
-CLIP = {"moving-ball-balancer":"card-platform","soft-gripper":"gripper-3","spherical-robot":"card-sphere","earth-air-heat-exchanger":"card-eahx","bladed-disk":"card-disk","crazyflie":"card-drone"}   # moving picture on the project card
+CLIP = {"autonomous-car":"card-car","moving-ball-balancer":"card-platform","soft-gripper":"gripper-3","spherical-robot":"card-sphere","earth-air-heat-exchanger":"card-eahx","bladed-disk":"card-disk","crazyflie":"card-drone"}   # moving picture on the project card
+FILM = {  # real footage on the project page: file, size, heading, text, description
+ "autonomous-car":("car",480,848,"See the real car",["First the distance sensor swings to the side and back, carried by its small servo.","Then the car turns on the spot. It has no steering linkage, so it turns by driving its two front wheels differently."],"Small green car on a stone floor. Its sensor swings to the side and back, then the car turns on the spot"),
+ "earth-air-heat-exchanger":("eahx-build",720,960,"Watch us build it",["From an empty field to the finished pipe: building the small room, digging the pit, cutting the PVC pipe and joining it underground."],"Photos of the build in order: empty field, small room, deep pit, cutting the pipe, laying and joining it"),
+}
 BRIEF = {  # what it is, what I did, what it showed: every line comes from the project report or resume
  "moving-ball-balancer":("When the carriage speeds up, the ball wants to stay behind and roll off. The camera sees only where the ball is, 50 times a second, not how fast it moves.","I modeled the machine, designed and compared PID, LQR, LQI and LQG controllers in MATLAB and Python, and sized real servos for the prototype.","Reacting is not enough. Tilting the tray just before the carriage moves cut the peak error from 40.3 to 5.3 mm."),
  "soft-gripper":("A stiff gripper needs to know the shape it is holding. Soft fingers can bend around a shape nobody told them about.","In a team of four, I did the finger and mold CAD, the 3D printing, the tendon routing and the Arduino code for the servo.","One motor and no sensors were enough to pick up crumpled paper, a small pouch and a watch."),
@@ -177,7 +181,7 @@ SKILLS = [  # group, line, [(skill, sentence, projects that used it)]
  ("Move","Turn the decision into motion",[
   ("Servos","Sweep a sensor, pull tendons, tilt a tray.",["autonomous-car","soft-gripper","moving-ball-balancer"]),
   ("DC motors","Steer with two motor speeds and no steering linkage.",["autonomous-car"]),
-  ("Raspberry Pi","Reads the sensor, decides and drives the motors in one loop.",["autonomous-car"]),
+  ("Raspberry Pi Pico","Reads the sensor, decides and drives the motors in one loop.",["autonomous-car"]),
   ("Arduino","Runs the servo that closes the hand.",["soft-gripper"]),
   ("Actuator sizing","Turn simulated loads into the torque and speed a real servo must have.",["moving-ball-balancer"]),
   ("Tendon drive","One cord per finger turns servo rotation into curl.",["soft-gripper"])]),
@@ -236,6 +240,10 @@ def home():
 <div class="entry"><span class="when">Published 2026</span><div><h3><a href="https://doi.org/10.1002/ep.70606">Experimental analysis of earth air heat exchanger for space cooling</a></h3><p>A. Patel, <b>D. Patel</b>, H. Sinhmar, S. Tiwari, R. K. Mishra, R. Sahdev. Environmental Progress &amp; Sustainable Energy.</p></div></div>
 </div></section>''')
 
+def film(i, up):
+    if i not in FILM: return ""
+    f,w,h,t,ps,a = FILM[i]
+    return f'''<section><div class="in"><div class="pane film"><video data-loop muted loop playsinline controls preload="none" width="{w}" height="{h}" poster="{up}assets/video/{f}.jpg" src="{up}assets/video/{f}.mp4" aria-label="{e(a)}"></video><div><h2>{e(t)}</h2>{"".join(f"<p>{e(x)}</p>" for x in ps)}</div></div></div></section>'''
 CAR = """<section><div class="in"><h2>Try it: how the car finds its way</h2><article class="pane carsim" data-play-kind="car"><p>One distance sensor swings from side to side. The car turns toward the side with more room. Click to add an obstacle, or click one to remove it.</p><canvas role="img" aria-label="Top view of a small car steering itself around obstacles with a swinging distance sensor"></canvas><div class="pickrow"><button type="button" data-clear>Start again</button><output aria-live="off"></output></div><p class="cap">A small simulation of the idea, written for this page. It is not the code from the real car.</p></article></div></section>"""
 def project(i):
     ps = [p for p in P if not p.get("nopage")]; p = ps[i]; up = "../"; nx, pv = ps[(i+1) % len(ps)], ps[i-1]
@@ -250,7 +258,7 @@ def project(i):
     note = f'<p class="note">{e(p["note"])}</p>' if p.get("note") else ""
     links = '<div class="links">' + "".join(f'<a class="btn{"" if k==0 else " line"}" href="{u}">{e(t)}</a>' for k,(t,u) in enumerate(p["links"])) + "</div>" if p["links"] else ""
     return shell(f'{p["t"]} | Devarshi Patel', p["one"], f'''<div class="in"><div class="head"><a class="back" href="../index.html#work">All projects</a><h1>{e(p["t"])}</h1><p class="one">{e(p["one"])}</p><dl class="facts">{facts}</dl></div>{vis}<dl class="nums">{nums}</dl></div>
-<section><div class="in"><h2 class="sr">In short</h2><div class="brief"><div class="pane"><h3>The problem</h3><p>{e(b[0])}</p></div><div class="pane"><h3>What I did</h3><p>{e(b[1])}</p></div><div class="pane"><h3>What it showed</h3><p>{e(b[2])}</p></div></div></div></section>{CAR if p["id"]=="autonomous-car" else ""}
+<section><div class="in"><h2 class="sr">In short</h2><div class="brief"><div class="pane"><h3>The problem</h3><p>{e(b[0])}</p></div><div class="pane"><h3>What I did</h3><p>{e(b[1])}</p></div><div class="pane"><h3>What it showed</h3><p>{e(b[2])}</p></div></div></div></section>{film(p["id"], up)}{CAR if p["id"]=="autonomous-car" else ""}
 <section><div class="in"><h2>{e(p.get("stepsh","How it works"))}</h2><div class="steps{" four" if len(p["steps"])==4 else ""}">{st}</div></div></section>{plots}
 <section><div class="in"><h2>Skills I used</h2><dl class="ideas">{ideas}</dl>{note}{links}<nav class="next" aria-label="More projects"><a href="{pv["id"]}.html">Previous: {e(pv["t"])}</a><a href="{nx["id"]}.html">Next: {e(nx["t"])}</a></nav></div></section>''', up, "page", path=f'work/{p["id"]}.html')
 
