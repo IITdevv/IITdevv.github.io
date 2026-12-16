@@ -1,0 +1,14 @@
+<!doctype html><meta charset="utf-8"><title>Card clip recorder</title>
+<script type="importmap">{"imports":{"three":"../assets/vendor/three.module.min.js"}}</script>
+<style>body{margin:0;background:#12202a;color:#fff;font:16px sans-serif}.stage{width:960px;height:600px;position:relative}.stage canvas{width:960px;height:600px;display:block}</style>
+<div id="a"></div>
+<script type="module">
+// Records short loops of the project scenes for the cards. Run: await clip('platform', 8) with the local frame receiver open.
+import * as THREE from 'three'; import { mount } from '../assets/js/scenes.js'; import { MINI } from '../assets/js/bench.js'; import { RoomEnvironment } from '../assets/vendor/RoomEnvironment.js';
+const c = document.createElement('canvas'); c.width = 960; c.height = 600; const g = c.getContext('2d');
+const shot = async (src, name) => { const b = g.createRadialGradient(420, 200, 60, 480, 300, 700); b.addColorStop(0, '#2b4350'); b.addColorStop(1, '#101b22'); g.fillStyle = b; g.fillRect(0, 0, 960, 600); g.drawImage(src, 0, 0, 960, 600); const blob = await new Promise(r => c.toBlob(r, 'image/jpeg', .95)); await fetch('http://127.0.0.1:8132/' + name, { method: 'POST', body: blob }); };
+window.scene = async kind => { const d = document.createElement('div'); d.className = 'stage'; d.dataset.scene = kind; document.getElementById('a').replaceChildren(d); const s = await mount(d); s.renderer.setPixelRatio(1.5); s.renderer.setSize(960, 600, false); return window.S = s; };
+window.take = async (name, from, to, dt = 1 / 25, each) => { for (let i = from; i < to; i++) { each?.(i); S.draw(dt); await shot(S.renderer.domElement, `${name}-${String(i).padStart(4, '0')}`); } return to; };
+window.mini = async (id, tilt = .5, dist = 5.4) => { const cv = document.createElement('canvas'); document.getElementById('a').replaceChildren(cv); const R = new THREE.WebGLRenderer({ canvas: cv, antialias: true, alpha: true }); R.setPixelRatio(1.5); R.setSize(960, 600, false); R.shadowMap.enabled = true; R.shadowMap.type = THREE.PCFSoftShadowMap; R.toneMapping = THREE.NeutralToneMapping; const s = new THREE.Scene(); s.environment = new THREE.PMREMGenerator(R).fromScene(new RoomEnvironment(), .03).texture; s.environmentIntensity = .7; const k = new THREE.DirectionalLight(0xffe6c6, 3); k.position.set(-3, 5, 3); k.castShadow = true; k.shadow.mapSize.set(2048, 2048); k.shadow.radius = 5; k.shadow.normalBias = .02; s.add(k); const f = new THREE.Mesh(new THREE.PlaneGeometry(30, 30), new THREE.ShadowMaterial({ opacity: .4 })); f.rotation.x = -Math.PI / 2; f.receiveShadow = true; s.add(f); const m = new THREE.Group(); const h = MINI[id](m); s.add(m); const cam = new THREE.PerspectiveCamera(24, 1.6, .1, 50); cam.position.set(0, h * .5 + dist * Math.sin(tilt), dist * Math.cos(tilt)); cam.lookAt(0, h * .52, 0); let t = 0; return window.S = { renderer: R, m, draw: dt => { t += dt; m.live(t); R.render(s, cam); } }; };
+window.ok = true;
+</script>
