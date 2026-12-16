@@ -10,5 +10,16 @@ const shot = async (src, name) => { const b = g.createRadialGradient(420, 200, 6
 window.scene = async kind => { const d = document.createElement('div'); d.className = 'stage'; d.dataset.scene = kind; document.getElementById('a').replaceChildren(d); const s = await mount(d); s.renderer.setPixelRatio(1.5); s.renderer.setSize(960, 600, false); return window.S = s; };
 window.take = async (name, from, to, dt = 1 / 25, each) => { for (let i = from; i < to; i++) { each?.(i); S.draw(dt); await shot(S.renderer.domElement, `${name}-${String(i).padStart(4, '0')}`); } return to; };
 window.mini = async (id, tilt = .5, dist = 5.4) => { const cv = document.createElement('canvas'); document.getElementById('a').replaceChildren(cv); const R = new THREE.WebGLRenderer({ canvas: cv, antialias: true, alpha: true }); R.setPixelRatio(1.5); R.setSize(960, 600, false); R.shadowMap.enabled = true; R.shadowMap.type = THREE.PCFSoftShadowMap; R.toneMapping = THREE.NeutralToneMapping; const s = new THREE.Scene(); s.environment = new THREE.PMREMGenerator(R).fromScene(new RoomEnvironment(), .03).texture; s.environmentIntensity = .7; const k = new THREE.DirectionalLight(0xffe6c6, 3); k.position.set(-3, 5, 3); k.castShadow = true; k.shadow.mapSize.set(2048, 2048); k.shadow.radius = 5; k.shadow.normalBias = .02; s.add(k); const f = new THREE.Mesh(new THREE.PlaneGeometry(30, 30), new THREE.ShadowMaterial({ opacity: .4 })); f.rotation.x = -Math.PI / 2; f.receiveShadow = true; s.add(f); const m = new THREE.Group(); const h = MINI[id](m); s.add(m); const cam = new THREE.PerspectiveCamera(24, 1.6, .1, 50); cam.position.set(0, h * .5 + dist * Math.sin(tilt), dist * Math.cos(tilt)); cam.lookAt(0, h * .52, 0); let t = 0; return window.S = { renderer: R, m, draw: dt => { t += dt; m.live(t); R.render(s, cam); } }; };
+// Heat exchanger tile: see-through pipe, air drawn inside it going from warm to cool, slow sway. One loop is 6.25 s: await eahx()
+window.eahx = async (name = 'eahx', N = 156, dist = 4.75, tilt = .44, only) => {
+  await mini('earth-air-heat-exchanger', tilt, dist); const { m } = S, live = m.live, T = 6.25, A = new THREE.Color('#ff6f12'), B = new THREE.Color('#fff0d8'), C = new THREE.Color('#12a0ff');
+  m.traverse(o => { if (o.geometry?.type === 'TubeGeometry') { o.material = new THREE.MeshPhysicalMaterial({ color: 0xe9f4f8, transparent: true, opacity: .2, roughness: .05, clearcoat: 1, depthWrite: false }); o.castShadow = false; o.renderOrder = 3; } });
+  const dots = []; m.traverse(o => { if (o.material?.isMeshBasicMaterial) dots.push(o); });
+  const extra = dots.map(d => { const e = d.clone(); e.material = d.material.clone(); m.add(e); return e; });
+  m.live = t => { m.rotation.y = .26 * Math.sin(2 * Math.PI * t / T);
+    for (const [set, shift] of [[extra, 1 / 18], [dots, 0]]) { live(t + shift / .16); set.forEach((d, i) => { const u = ((t + shift / .16) * .16 + i / 9) % 1; if (set === extra) d.position.copy(dots[i].position); d.position.y -= .05; d.position.z -= .06; d.scale.setScalar(1.35); d.material.toneMapped = false; d.material.color.copy(B).lerp(u < .5 ? A : C, Math.abs(2 * u - 1) ** .6); }); } };
+  if (only !== undefined) { S.draw(only); return take(name, 0, 1, 0); }
+  return take(name, 0, N, T / N);
+};
 window.ok = true;
 </script>

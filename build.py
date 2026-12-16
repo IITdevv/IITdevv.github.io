@@ -57,7 +57,7 @@ P = [
          ("Compare","The same 60 random terrains, three strategies: roll only, always hop at full power, or size the hop.","sphere-montecarlo.webp","Bar charts comparing three controllers over 60 terrains","fit")],
   ideas=[("Hybrid dynamics","Modeled rolling and flight as two modes, linked by takeoff and landing events."),("Lagrangian mechanics","Derived the rolling equation and the slope limit in closed form."),("Event-based control","Looked ahead at the terrain, then chose to roll, hop, or back up and retry."),("Monte Carlo testing","Tested against random terrains instead of a few hand-picked ones.")],
   note="All results are from simulation.",links=[]),
- dict(id="earth-air-heat-exchanger", t="Earth-air heat exchanger", w="w7", cover="eahx-trench.webp", calt="PVC pipe laid in a deep trench beside a small concrete room",
+ dict(id="earth-air-heat-exchanger", t="Earth-air heat exchanger", w="w7", cover="cover-eahx.webp", calt="3D model of a blower pushing warm air through a buried pipe, which arrives cool at a small room",
   one="We buried a pipe, built a small concrete room beside it, and measured how much cooling the soil gives for free.",
   card="A buried pipe cools a room using the steady temperature of the soil.", key="Up to 7.3 °C cooler air · peer-reviewed paper", tags=["Thermal modeling","Instrumentation","Simulink"],
   facts=[("When","2024 to 2025"),("Where","Shiv Nadar University, final-year project"),("Team","2 people, with Arpit Patel"),("My part","MATLAB/Simulink thermal model and data analysis")],
