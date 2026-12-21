@@ -4,7 +4,7 @@ import html, pathlib
 R = pathlib.Path(__file__).parent; SITE = "https://iitdevv.github.io"
 e = html.escape
 IM = '<script type="importmap">{"imports":{"three":"%sassets/vendor/three.module.min.js"}}</script>'
-MAIL, LI, GH = "devarshi2003@gmail.com", "https://www.linkedin.com/in/devarshi-patel-474311203", "https://github.com/IITdevv"
+MAIL, LI, GH = "idevv001@gmail.com", "https://www.linkedin.com/in/devarshi-patel-474311203", "https://github.com/IITdevv"
 RESUME = "assets/Devarshi_Patel_Resume.pdf"
 
 def size(p):
